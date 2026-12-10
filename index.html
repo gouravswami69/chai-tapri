@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7edda">
+  <meta name="description" content="A tiny animated college chai tapri in Gurugram.">
+  <title>Chai Tapri ☕ — Gurugram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky sky-one"></div><div class="sky sky-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">☕</span><span>chai<span class="brand-accent">tapri</span><small>GURUGRAM • SINCE JUST NOW</small></span></a>
+    <div class="weather" id="weather"><span>☀️</span><span id="weatherText">Gurugram feels like chai weather</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE LITTLE COLLEGE HANGOUT</div>
+        <h1>Life happens<br>over a <em>cutting chai.</em></h1>
+        <p class="intro">A tiny tapri for big conversations, last-minute plans, and “bhai ek chai aur”. Pull up a stool.</p>
+        <a class="primary-link" href="#menu">Chai pe charcha <span>↓</span></a>
+        <div class="tiny-note">☘ Made with chai, code & a little campus nostalgia.</div>
+      </div>
+
+      <div class="scene" aria-label="Illustration of a cheerful animated roadside tea stall">
+        <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+        <div class="string-lights"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="tree tree-left"><b></b><i></i></div><div class="tree tree-right"><b></b><i></i></div>
+        <div class="stall">
+          <div class="roof"><span>CHAI • SUTTA NAHI, SIRF CHAI</span></div>
+          <div class="awning"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="counter">
+            <div class="menu-board">गरमा गरम<br><strong>CHAI</strong><small>₹15 se shuru</small></div>
+            <div class="kettle"><div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div><div class="kettle-lid"></div><div class="spout"></div></div>
+            <div class="cup cup-a">☕</div><div class="cup cup-b">☕</div>
+          </div>
+          <div class="counter-front"><span>EK CUP SUKOON</span><span>☕</span><span>DO PAL AARAM</span></div>
+        </div>
+        <div class="person"><div class="hair"></div><div class="head"><i class="eye"></i><i class="eye eye2"></i><b></b></div><div class="body"><span>☕</span></div><div class="arm"></div></div>
+        <div class="stool stool-a"></div><div class="stool stool-b"></div>
+        <div class="ground"></div><div class="scene-caption">Sector 14-ish · Somewhere in Gurugram</div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading"><div><div class="eyebrow">THE TAPRI MENU</div><h2>Pick your <em>mood.</em></h2></div><span class="open-tag">● OPEN IN YOUR IMAGINATION</span></div>
+      <div class="menu-grid">
+        <article class="menu-card"><div class="food-icon">☕</div><div><h3>Cutting Chai</h3><p>Strong, kadak, classic.</p></div><strong>₹15</strong></article>
+        <article class="menu-card"><div class="food-icon">🥛</div><div><h3>Extra Creamy</h3><p>Thodi extra malai, full comfort.</p></div><strong>₹20</strong></article>
+        <article class="menu-card"><div class="food-icon">🍪</div><div><h3>Chai + Biscuit</h3><p>The OG college combo.</p></div><strong>₹25</strong></article>
+      </div>
+    </section>
+
+    <section class="support-section">
+      <div class="support-copy"><div class="eyebrow">TAPRI WALL</div><h2>Leave a little<br><em>chai wali vibe.</em></h2><p>Try the demo button, add a nickname, and watch it appear on this screen. No payment is taken.</p><div class="demo-stamp">DEMO MODE · LOCAL TO THIS BROWSER</div></div>
+      <div class="support-card">
+        <div class="card-top"><span>☕ CHAI TREAT (DEMO)</span><span class="tiny-live">● JUST FOR FUN</span></div>
+        <p class="card-question">How much chai energy?</p>
+        <div class="amounts" role="group" aria-label="Choose a demo amount">
+          <button class="amount active" data-amount="15">₹15</button><button class="amount" data-amount="30">₹30</button><button class="amount" data-amount="50">₹50</button><button class="amount" data-amount="100">₹100</button>
+        </div>
+        <label class="field-label" for="customAmount">Or enter a pretend amount</label>
+        <input id="customAmount" type="number" min="1" max="5000" placeholder="e.g. 40">
+        <label class="field-label" for="nickname">Nickname on the wall <span>(optional)</span></label>
+        <input id="nickname" type="text" maxlength="20" placeholder="Chai Champion">
+        <button id="chaiButton" class="chai-button">☕ Add a pretend chai</button>
+        <p class="fine-print">This is only a front-end demo. It does not collect money, open UPI, or save/share your details. Entries reset when you refresh.</p>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="wall-section">
+      <div class="wall-heading"><div><div class="eyebrow">GOOD VIBES ONLY</div><h2>Today's chai <em>gang.</em></h2></div><div class="wall-stats"><strong id="supporterCount">0</strong><span>demo cheers</span></div></div>
+      <div id="supporterWall" class="supporter-wall"><div class="empty-wall">☕ <span>Your name could be the first doodle on this wall.</span></div></div>
+      <p class="wall-total">Pretend chai energy: <strong id="totalAmount">₹0</strong> <span>· just a local demo counter</span></p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-icon">☕</span><span>chai<span class="brand-accent">tapri</span><small>SMALL CUPS, BIG SCENES.</small></span></a><p>Made for the love of chai and campus conversations. <span>© 2026 Chai Tapri</span></p></footer>
+  <div class="modal" id="thankYou" aria-hidden="true"><div class="modal-card"><div class="modal-cup">☕</div><div class="eyebrow">SCENE COMPLETE</div><h2>Arre wah!</h2><p id="thankText">Your pretend chai is on the house.</p><button id="closeModal" class="chai-button">Back to tapri</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
