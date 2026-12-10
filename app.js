@@ -88,3 +88,24 @@ async function loadWeather() {
 }
 loadWeather();
 renderWall();
+
+// Tiny conversation loop: tap either friend to hear another original chai-side line.
+const sceneLines = {
+  girl: ["Yahan ki chai best hai!", "Aaj lecture se zyada chai zaroori thi.", "Dhoop bhi mast hai aur chai bhi!"],
+  boy: ["Ek aur cutting ho jaaye?", "Biscuit mere side se!", "Bas paanch minute aur baithte hain."]
+};
+const sceneTurns = {girl:0,boy:0};
+const girlFigure = document.querySelector(".student-two");
+const boyFigure = document.querySelector(".student-one");
+const girlBubble = document.querySelector("#girlBubble");
+const boyBubble = document.querySelector("#boyBubble");
+function giveSceneLine(who){
+  const lines=sceneLines[who];
+  const bubble=who==="girl"?girlBubble:boyBubble;
+  bubble.textContent="“"+lines[sceneTurns[who]++%lines.length]+"”";
+  bubble.classList.remove("bubble-pop");
+  void bubble.offsetWidth;
+  bubble.classList.add("bubble-pop");
+}
+if(girlFigure){girlFigure.tabIndex=0;girlFigure.setAttribute("role","button");girlFigure.setAttribute("aria-label","Tap to hear the girl's chai-side line");girlFigure.addEventListener("click",()=>giveSceneLine("girl"));girlFigure.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();giveSceneLine("girl")}})}
+if(boyFigure){boyFigure.tabIndex=0;boyFigure.setAttribute("role","button");boyFigure.setAttribute("aria-label","Tap to hear the boy's chai-side line");boyFigure.addEventListener("click",()=>giveSceneLine("boy"));boyFigure.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();giveSceneLine("boy")}})}
